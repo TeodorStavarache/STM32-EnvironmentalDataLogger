@@ -1,0 +1,48 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug STM32",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/main.elf",
+            "runToMain": true,
+            "interface": "swd",
+            "device": "STM32F401RE",
+            "configFiles": [
+                "interface/stlink.cfg",
+                "target/stm32f4x.cfg"
+            ],
+            "svdFile": "${workspaceFolder}/.vscode/STM32F401.svd",
+            "preLaunchTask": "Build Project",
+            "postLaunchCommands": [
+                "monitor reset halt",
+                "monitor flash write_image erase ${workspaceFolder}/build/main.elf",
+                "monitor reset halt"
+            ],
+            "showDevices": true,
+            "gdbPath": "arm-none-eabi-gdb",
+            "gdbConfig": {
+                "executable": "arm-none-eabi-gdb",
+                "args": ["--interpreter=mi2"]
+            }
+        },
+        {
+            "name": "Attach to Running",
+            "type": "cortex-debug",
+            "request": "attach",
+            "servertype": "openocd",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/main.elf",
+            "interface": "swd",
+            "device": "STM32F401RE",
+            "configFiles": [
+                "interface/stlink.cfg",
+                "target/stm32f4x.cfg"
+            ],
+            "svdFile": "${workspaceFolder}/.vscode/STM32F401.svd"
+        }
+    ]
+}

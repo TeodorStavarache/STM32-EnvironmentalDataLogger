@@ -1,0 +1,35 @@
+{
+"C_Cpp.default.compilerPath": "C:/Program Files/Arm/GNU Toolchain mingw-w64-x86_64_arm-none-eabi/bin/arm-none-eabi-gcc.exe",    "C_Cpp.default.includePath": [
+        "${workspaceFolder}/Inc",
+        "${workspaceFolder}/Drivers/Inc",
+        "${workspaceFolder}/Startup"
+    ],
+    "C_Cpp.default.defines": [
+        "STM32F401xx",
+        "__ARM_ARCH_7M__"
+    ],
+    "C_Cpp.default.cStandard": "c99",
+    "C_Cpp.default.intelliSenseMode": "gcc-arm",
+    
+    "editor.formatOnSave": false,
+    
+    "terminal.integrated.env.windows": {
+        "PATH": "C:/Program Files/Arm/GNU Toolchain mingw-w64-x86_64_arm-none-eabi/bin;${env:PATH}"
+    },
+    
+    "cmake.configureEnvironment": {
+        "PATH": "C:/Program Files/Arm/GNU Toolchain mingw-w64-x86_64_arm-none-eabi/bin;${env:PATH}"
+    },
+    "cmake.generator": "Unix Makefiles",
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+    
+    "serialmonitor.baudRate": 115200,
+    
+    "files.exclude": {
+        "**/.git": true,
+        "**/.DS_Store": true,
+        "**/build": true,
+        "**/*.o": true,
+        "**/*.d": true
+    }
+}
